@@ -105,7 +105,7 @@ function Cover() {
                 <strong>{project.name}</strong>
                 <span>{coverLine[project.id]}</span>
               </Link>
-              <svg className="cover-arrow" viewBox="0 0 140 70" aria-hidden="true" style={{ animationDelay: `${1300 + i * 220}ms` }}>
+              <svg className="cover-arrow" viewBox="0 0 140 70" preserveAspectRatio="none" aria-hidden="true" style={{ animationDelay: `${1300 + i * 220}ms` }}>
                 <path d={ARROWS[i]} pathLength={1} />
                 <path d="M10 22 21 15M10 22l5 12" pathLength={1} />
               </svg>
