@@ -139,9 +139,11 @@ const ARROWS = [
   "M134 8c-12 18-34 34-60 36-24 2-46-8-64-22",
   "M134 14c-16 10-38 26-62 26-26 0-48-8-62-20",
   "M134 40c-16 2-36 0-58-8C54 24 30 30 10 22",
+  "M134 46c-20-2-42-8-62-18C54 20 30 18 10 22",
 ];
 
 const coverLine: Record<string, string> = {
+  flagforge: "Flags no ar, sem deploy",
   plana: "Um SaaS do banco de dados ao deploy",
   hackathon: "O sistema de um evento inteiro",
   oficinaflow: "Do balcão à bancada, sem o estoque mentir",

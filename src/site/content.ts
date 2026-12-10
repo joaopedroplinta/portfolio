@@ -21,6 +21,27 @@ export interface Featured {
 
 export const FEATURED: Featured[] = [
   {
+    id: "flagforge",
+    slug: "flagforge",
+    name: "FlagForge",
+    kind: "Feature flags e cotas por plano, em Go e Rust",
+    summary:
+      "Liga, desliga e libera funcionalidades aos poucos, sem deploy. O control plane em Go cuida das regras e o motor em Rust decide em milissegundos, com cota e rate limit atômicos.",
+    facts: [
+      { label: "Arquitetura", value: "Control plane em Go e motor de avaliação em Rust, separados" },
+      { label: "Avaliação", value: "Determinística por SHA-256: mesmo usuário, mesmo bucket" },
+      { label: "Cotas", value: "Rate limit e cota mensal em um único script Lua no Redis" },
+      { label: "Entrega", value: "Fly.io, com CI e imagens fixadas por digest" },
+    ],
+    panel: "#f2dccd",
+    panelInk: "#3a1606",
+    image: {
+      src: "/flagforge/landing.webp",
+      alt: "Página inicial do FlagForge, com o simulador interativo do motor de avaliação",
+    },
+    product: "https://flagforge-control-plane.fly.dev",
+  },
+  {
     id: "plana",
     slug: "plana",
     name: "Plana",

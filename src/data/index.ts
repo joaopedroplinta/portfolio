@@ -67,6 +67,22 @@ export interface Project {
 export const PROJECTS: Project[] = [
   {
     featured: true,
+    id: "flagforge",
+    category: "Feature flags e cotas por plano",
+    title: "FlagForge",
+    description:
+      "Plataforma de feature flags, rollout progressivo e cotas por plano, separada em control plane (Go) e motor de avaliação (Rust), para ligar e desligar funcionalidades sem deploy.",
+    highlights: [
+      "Avaliação determinística por SHA-256, então o mesmo usuário cai sempre no mesmo percentual e na mesma variação de A/B",
+      "Rate limit e cota mensal atômicos num único script Lua no Redis, com 20 respostas 200 e 15 respostas 429 em 35 requisições simultâneas",
+      "Rollout progressivo em workflow durável que volta a 0% sozinho se a taxa de erro passar do limite, com webhooks assinados e log de auditoria com rollback",
+    ],
+    tags: ["Go", "Rust", "React", "TypeScript", "PostgreSQL", "Redis", "Docker"],
+    demo: "https://flagforge-control-plane.fly.dev",
+    github: "https://github.com/joaopedroplinta/flagforge",
+  },
+  {
+    featured: true,
     id: "oficinaflow",
     category: "Gestão de assistência técnica",
     title: "OficinaFlow",

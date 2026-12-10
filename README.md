@@ -8,6 +8,12 @@ Este repositório é o código do meu portfólio, em **[joaoplintaportfolio.dev]
 
 ## Projetos em destaque
 
+### [FlagForge](https://joaoplintaportfolio.dev/projetos/flagforge)
+Plataforma de feature flags, rollout progressivo e cotas por plano, com control plane em Go e motor de avaliação em Rust. Avaliação determinística, rate limit e cota atômicos em Lua no Redis e rollback automático por taxa de erro.
+[Ver o produto](https://flagforge-control-plane.fly.dev)
+
+[![Página inicial do FlagForge](public/flagforge/landing.webp)](https://joaoplintaportfolio.dev/projetos/flagforge)
+
 ### [Plana](https://joaoplintaportfolio.dev/projetos/plana)
 SaaS de agendamentos em produção: agenda online, profissionais, pacotes de sessões, planos e pagamentos. Projeto individual, multi-tenant, com PIX, cartão e webhook processado em fila.
 [Ver o produto](https://www.planaapp.com.br/)

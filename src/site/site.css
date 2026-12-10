@@ -449,13 +449,19 @@ main:focus {
   grid-row: 2;
   text-align: right;
 }
+.cover-lines li:nth-child(6) {
+  grid-column: 3;
+  grid-row: 3;
+  text-align: right;
+}
 .cover-lines li {
   position: relative;
   width: fit-content;
   max-width: 100%;
 }
 .cover-lines li:nth-child(2),
-.cover-lines li:nth-child(4) {
+.cover-lines li:nth-child(4),
+.cover-lines li:nth-child(6) {
   justify-self: end;
 }
 .cover-arrow {

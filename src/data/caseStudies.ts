@@ -23,6 +23,28 @@ export interface CaseStudy {
 }
 export const CASE_STUDIES: CaseStudy[] = [
   {
+    projectId: "flagforge",
+    slug: "flagforge",
+    headline: "Mudar o produto sem mexer no deploy.",
+    introduction: "Equipes de produto precisam ligar e desligar funcionalidades, liberar aos poucos e limitar o uso por plano sem colocar o banco no caminho crítico dos clientes. O FlagForge separa quem decide as regras de quem as avalia: um control plane em Go e um motor de avaliação em Rust, projetado e construído por mim.",
+    scope: "Projeto individual · Feature flags e cotas por plano",
+    flowTitle: "O caminho de uma avaliação",
+    flow: ["Operador", "Control plane", "Snapshot no Redis", "Motor em Rust", "Decisão"],
+    screens: [
+      { src: "/flagforge/landing.webp", alt: "Página inicial do FlagForge, com o simulador interativo do motor de avaliação", caption: "Página inicial com um simulador do motor: percentual de exposição, plano do tenant e burst de 429." },
+      { src: "/flagforge/flags.webp", alt: "Painel de feature flags do FlagForge, com rollout, promoção entre ambientes e canário", caption: "Painel de flags: rollout por percentual, promoção entre ambientes e canário." },
+      { src: "/flagforge/motor.webp", alt: "Tela Motor Rust ao Vivo, com a resposta do motor, a camada de cache e a latência", caption: "Motor ao vivo: a resposta real do Rust, com a camada de cache que atendeu e a latência." },
+    ],
+    sections: [
+      { id: "contexto", title: "Duas metades, cada uma com um trabalho.", paragraphs: ["O control plane usa Laravel for Go, com Inertia e React, e guarda as regras no PostgreSQL. O motor de avaliação usa Laravel for Rust, sobre Tokio e Axum, e só responde a chamadas de API, sem rotas web nem sessão. Um SDK em JavaScript, sem dependências, fecha o caminho para quem consome.", "Cada alteração de flag grava uma auditoria na mesma transação e publica um snapshot no Redis. O motor lê esse snapshot em vez de consultar o banco a cada requisição."], points: ["Go no painel, Rust no caminho quente", "PostgreSQL 17 e Redis 7", "SDK em TypeScript sem dependências", "Interface em português e inglês, com tour guiado"] },
+      { id: "avaliacao", title: "O mesmo usuário cai sempre no mesmo lugar.", paragraphs: ["A avaliação é determinística: o SHA-256 de `flag_key:user_id` define o bucket de percentual e também a variação do teste A/B. Não há estado local, então qualquer instância do motor devolve a mesma resposta para a mesma pessoa.", "O motor tem um cache L1 em memória, invalidado em tempo real por Pub/Sub do Redis, e cai para o Redis e depois para o PostgreSQL. A camada que respondeu aparece no cabeçalho `X-Cache-Layer`."], points: ["Bucket por SHA-256 de flag e usuário", "Cache L1, Redis e PostgreSQL, nessa ordem", "Invalidação por Pub/Sub", "Avaliação em lote de até 50 flags por chamada"] },
+      { id: "cotas", title: "Cota que não perde a corrida.", paragraphs: ["O limite por minuto e a cota mensal são checados e incrementados em um único script Lua no Redis, então requisições simultâneas não passam do limite. No teste de concorrência, 35 requisições ao mesmo tempo contra um limite de 20 por minuto resultaram em 20 respostas 200 e 15 respostas 429.", "A telemetria sai do caminho da requisição: um job em fila grava acertos, bloqueios e erros em `evaluation_metrics`. No benchmark local, com 32 workers, o motor chegou a 2.581 req/s, com p95 de 22 ms."], points: ["Rate limit e cota em um script Lua atômico", "429 com `Retry-After` até a janela virar", "Telemetria assíncrona em fila", "Benchmark reproduzível em k6 e Node.js"] },
+      { id: "rollout", title: "Liberar aos poucos, e recuar sozinho.", paragraphs: ["O rollout progressivo é um workflow durável: avança em etapas, como 10%, 25%, 50% e 100%, dorme entre elas sem prender uma goroutine e volta a 0% sozinho se a taxa de erro passar do limite configurado. Testei o avanço completo e o aborto automático com viagem no tempo.", "Toda mudança registra o antes e o depois, e o rollback de um clique, com confirmação, restaura o estado anterior e republica o snapshot. Flags também podem ser promovidas de dev para staging e prod, com prévia da configuração."], points: ["Workflow durável com aborto por taxa de erro", "Auditoria com diff e rollback de um clique", "Promoção entre ambientes com prévia", "Webhooks assinados com HMAC-SHA256"] },
+      { id: "seguranca", title: "Segurança desde o desenho.", paragraphs: ["As chaves de API são geradas com CSPRNG e só o hash SHA-256 é guardado, com a chave exibida uma única vez. O painel tem 2FA por TOTP, limite de tentativas por várias chaves e isolamento entre contas, em que um acesso cruzado devolve 404.", "Os webhooks têm proteção contra SSRF: só HTTPS, sem hosts internos nem notações numéricas de IP, e sem seguir redirecionamentos. As imagens Docker rodam sem root, com sistema de arquivos somente leitura, e as Actions ficam fixadas por commit."], points: ["Chaves guardadas só como hash", "TOTP com códigos de recuperação", "Webhooks com proteção contra SSRF", "Contêineres sem root, `read_only` e `cap_drop: ALL`"] },
+      { id: "entrega", title: "No ar, com testes dos dois lados.", paragraphs: ["Os dois serviços sobem no Fly.io, na região de São Paulo, com Neon e Upstash por trás. O `make test` roda `go vet`, testes HTTP e de workflow no lado Go, e `cargo clippy` com testes de integração no lado Rust, cobrindo autenticação, regras de segmentação, kill switch, bucket determinístico, cota e telemetria."], points: ["Fly.io, Neon e Upstash", "Testes de workflow com viagem no tempo", "Clippy sem avisos e testes de integração no motor"] },
+    ],
+  },
+  {
     projectId: "plana",
     slug: "plana",
     headline: "Muito além de escolher um horário.",
