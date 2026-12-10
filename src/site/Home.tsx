@@ -142,6 +142,7 @@ const ARROWS = [
 ];
 
 const coverLine: Record<string, string> = {
+  flagforge: "Flags no ar, sem deploy",
   plana: "Um SaaS do banco de dados ao deploy",
   hackathon: "O sistema de um evento inteiro",
   oficinaflow: "Do balcão à bancada, sem o estoque mentir",
