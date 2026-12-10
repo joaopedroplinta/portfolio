@@ -32,7 +32,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
     description:
       "Regras de negócio, autenticação e integrações que conectam o produto.",
     icon: "layers",
-    items: ["PHP", "Laravel", "Node.js", "Inertia.js", "APIs REST"],
+    items: ["PHP", "Laravel", "Go", "Rust", "Node.js", "Inertia.js", "APIs REST"],
   },
   {
     title: "Dados e infraestrutura",
