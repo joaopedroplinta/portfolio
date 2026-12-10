@@ -454,20 +454,31 @@ main:focus {
   grid-row: 3;
   text-align: right;
 }
-.cover-lines li {
-  position: relative;
-  width: fit-content;
-  max-width: 100%;
+/* Cada seta sai de um ponto fixo, junto do pinguim, e se estica até o fim do texto. */
+.cover-lines {
+  --reach: calc(clamp(16px, 3vw, 48px) + clamp(40px, 6vw, 78px));
 }
-.cover-lines li:nth-child(2),
-.cover-lines li:nth-child(4),
-.cover-lines li:nth-child(6) {
-  justify-self: end;
+.cover-lines li {
+  display: flex;
+  min-width: 0;
+}
+.cover-lines li:nth-child(odd) {
+  margin-right: calc(var(--reach) * -1);
+}
+.cover-lines li:nth-child(even) {
+  flex-direction: row-reverse;
+  margin-left: calc(var(--reach) * -1);
+}
+.cover-lines a {
+  flex: 0 1 auto;
+  align-self: flex-start;
 }
 .cover-arrow {
-  position: absolute;
-  top: 2px;
-  width: clamp(70px, 8vw, 140px);
+  flex: 1 0 112px;
+  min-width: 112px;
+  align-self: flex-start;
+  height: 70px;
+  margin: 2px 0 -72px;
   overflow: visible;
   color: var(--muted);
   fill: none;
@@ -487,12 +498,11 @@ main:focus {
     stroke-dashoffset: 1;
   }
 }
-/* Setas saem do pinguim e apontam para cada chamada. */
 .cover-lines li:nth-child(odd) .cover-arrow {
-  left: calc(100% + 16px);
+  margin-left: 16px;
 }
 .cover-lines li:nth-child(even) .cover-arrow {
-  right: calc(100% + 16px);
+  margin-right: 16px;
   transform: scaleX(-1);
 }
 .cover-lines a {
@@ -1497,6 +1507,7 @@ button.s-link {
     grid-row: auto;
     justify-self: start;
     text-align: left;
+    margin: 0;
   }
   .cover-arrow {
     display: none;
